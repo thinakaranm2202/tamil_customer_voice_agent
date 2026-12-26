@@ -13,6 +13,7 @@ from services.sarvam_stt import (
 )
 
 from services.sarvam_tts import generate_speech
+from services.voice_order_flow import VoiceOrderFlow
 
 
 load_dotenv()
@@ -29,7 +30,8 @@ async def home():
 async def health():
     return {
         "status": "online",
-        "agent": "ready"
+        "agent": "ready",
+        "voice_order": "enabled"
     }
 
 
@@ -87,14 +89,40 @@ async def voice(websocket: WebSocket):
     agent = ConversationAgent()
     messages = agent.new_conversation()
 
+    order_flow = VoiceOrderFlow()
+
     try:
 
         async with connect_realtime_stt() as sarvam_ws:
 
             await websocket.send_json({
                 "type": "status",
-                "text": "Voice agent connected. You can speak now."
+                "text": "Voice agent connected"
             })
+
+            # ---------------------------------
+            # AGENT STARTS THE CONVERSATION
+            # ---------------------------------
+
+            greeting = (
+                "வணக்கம்! TamilCart-க்கு உங்களை "
+                "வரவேற்கிறோம். சொல்லுங்க, "
+                "உங்களுக்கு என்ன உதவி வேண்டும்?"
+            )
+
+            greeting_audio = await asyncio.to_thread(
+                generate_speech,
+                greeting,
+                "ta-IN"
+            )
+
+            await websocket.send_bytes(greeting_audio)
+
+            print("Agent greeting played")
+
+            # ---------------------------------
+            # CUSTOMER AUDIO
+            # ---------------------------------
 
             async def receive_audio():
 
@@ -107,6 +135,10 @@ async def voice(websocket: WebSocket):
                             sarvam_ws,
                             audio_data
                         )
+
+            # ---------------------------------
+            # SPEECH RECOGNITION
+            # ---------------------------------
 
             async def receive_sarvam():
 
@@ -125,32 +157,46 @@ async def voice(websocket: WebSocket):
 
                         try:
 
-                            # Generate conversational AI response
-                            answer = await asyncio.to_thread(
-                                agent.reply,
-                                messages,
+                            # Check order conversation first
+                            order_answer = await asyncio.to_thread(
+                                order_flow.handle,
                                 customer_message
                             )
 
-                            print("AI response generated")
+                            if order_answer is not None:
 
-                            # Convert AI response into speech
+                                answer = order_answer
+
+                                print("Order flow response:", answer)
+
+                            else:
+
+                                # Normal AI conversation
+                                answer = await asyncio.to_thread(
+                                    agent.reply,
+                                    messages,
+                                    customer_message
+                                )
+
+                                print("AI response generated")
+
+                            # Convert answer into Tamil voice
                             audio_data = await asyncio.to_thread(
                                 generate_speech,
                                 answer,
                                 "ta-IN"
                             )
 
-                            # Send audio to browser only
+                            # Send voice to browser
                             await websocket.send_bytes(audio_data)
 
                         except Exception as error:
 
-                            print("AI voice error:", error)
+                            print("Voice processing error:", error)
 
                             await websocket.send_json({
                                 "type": "error",
-                                "text": "AI voice response failed"
+                                "text": "Voice response failed"
                             })
 
                     elif result["event"] == "error":
@@ -185,6 +231,7 @@ async def voice(websocket: WebSocket):
                 )
 
     except WebSocketDisconnect:
+
         print("Voice customer disconnected")
 
     except Exception as error:
