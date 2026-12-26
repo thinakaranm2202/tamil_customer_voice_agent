@@ -1,0 +1,26 @@
+TAMILCART - DEMO FREQUENTLY ASKED QUESTIONS
+IMPORTANT: These are fictional sample answers for testing the assistant.
+
+Q: What is TamilCart?
+A: TamilCart is a fictional demo online store used to test a Tamil voice customer support agent.
+
+Q: What languages can the support agent understand?
+A: The demo agent is designed for Tamil, English, and Tamil-English mixed speech.
+
+Q: How long does delivery take?
+A: The sample delivery estimate is 3 to 5 business days after dispatch. This is not a real delivery promise.
+
+Q: What is the delivery charge?
+A: The sample delivery charge is INR 49 per order.
+
+Q: Can I return a product?
+A: Under the sample policy, eligible unused products can be requested for return within 7 days of delivery.
+
+Q: When will I receive my refund?
+A: The sample policy estimates 5 to 7 business days after return approval. No real refund system is connected.
+
+Q: Can you check my order status?
+A: Not yet. Live order lookup is not connected in this demo.
+
+Q: Can I speak to a human?
+A: Human handoff is not configured yet. The agent should clearly explain this limitation.

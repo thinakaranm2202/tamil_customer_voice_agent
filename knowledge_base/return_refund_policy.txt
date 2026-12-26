@@ -1,0 +1,16 @@
+TAMILCART - DEMO RETURN AND REFUND POLICY
+IMPORTANT: This is fictional sample policy for development and testing only. It is not a real legal or commercial policy.
+
+- Demo return request window: Within 7 days of delivery.
+- Eligibility: Product must be unused and returned with original packaging and accessories.
+- Damaged or incorrect item: Customer should report the issue with order details; photo upload workflow is not implemented.
+- Refund method: Original payment method is the proposed demo method.
+- Demo refund processing estimate: 5 to 7 business days after return approval.
+- Cancellation: No live cancellation system is connected.
+- Return pickup: Not configured.
+- Exceptions: Product-specific exceptions are not configured.
+
+AGENT INSTRUCTIONS:
+- Do not say a return or refund has been approved or processed.
+- Explain that this is a demo policy.
+- For an actual refund status, say that a verified order-management integration is not yet connected.

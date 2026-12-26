@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.venv/
+.venv-1/
+__pycache__/
+*.pyc
+tts_test.wav

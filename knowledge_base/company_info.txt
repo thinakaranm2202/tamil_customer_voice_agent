@@ -1,0 +1,16 @@
+TAMILCART - DEMO COMPANY INFORMATION
+IMPORTANT: This is fictional sample data for software development and testing only.
+
+Company name: TamilCart
+Business type: Demo e-commerce store
+Business description: TamilCart is a fictional online store used to test a Tamil voice-first customer support agent.
+Support languages: Tamil, English, and Tamil-English mixed speech (Tanglish).
+Demo support hours: 24 hours for AI demo conversations.
+Human support: Not configured in this demo.
+Website: Not configured.
+Business address: Not configured.
+
+AGENT INSTRUCTIONS:
+- Clearly identify TamilCart as a demo store if asked.
+- Do not invent real contact details, addresses, registrations, or services.
+- If information is missing, say it is not available in this demo and offer human support when configured.

@@ -1,0 +1,39 @@
+TAMILCART - DEMO PRODUCT CATALOGUE
+IMPORTANT: All products, descriptions, prices, and availability below are fictional test data. They are not real offers.
+
+Product 1
+Name: USB-C Fast Charger
+Category: Mobile accessories
+Description: Demo 20W USB-C wall charger.
+Demo price: INR 499
+Availability: In stock (demo value)
+Warranty: 6 months (demo value)
+
+Product 2
+Name: Wireless Mouse
+Category: Computer accessories
+Description: Demo wireless optical mouse with USB receiver.
+Demo price: INR 699
+Availability: In stock (demo value)
+Warranty: 1 year (demo value)
+
+Product 3
+Name: Bluetooth Speaker
+Category: Electronics
+Description: Demo portable Bluetooth speaker.
+Demo price: INR 1,299
+Availability: In stock (demo value)
+Warranty: 1 year (demo value)
+
+Product 4
+Name: Stainless Steel Water Bottle
+Category: Home and lifestyle
+Description: Demo 750 ml reusable water bottle.
+Demo price: INR 399
+Availability: In stock (demo value)
+Warranty: Not applicable in this demo.
+
+AGENT INSTRUCTIONS:
+- Quote only the demo prices and details written here.
+- Never claim live inventory availability; these are static sample values.
+- If a product is not listed, say its details are not available in the demo catalogue.

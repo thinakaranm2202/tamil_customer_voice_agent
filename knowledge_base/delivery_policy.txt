@@ -1,0 +1,14 @@
+TAMILCART - DEMO DELIVERY POLICY
+IMPORTANT: This is fictional sample policy for development and testing only. It is not a real shipping commitment.
+
+- Demo standard delivery estimate: 3 to 5 business days after dispatch.
+- Demo delivery coverage: Selected locations only; the actual serviceable PIN codes are not configured.
+- Demo delivery charge: INR 49 per order.
+- Free delivery threshold: Not configured.
+- Tracking: Live tracking is not connected in this demo.
+- Delays: The agent must not promise a delivery date without verified order and courier information.
+
+AGENT INSTRUCTIONS:
+- Explain that delivery information is sample/demo information.
+- Ask for the PIN code only if the application later implements a serviceability check.
+- Never invent a tracking number, dispatch date, courier name, or actual order status.
